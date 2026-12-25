@@ -1,0 +1,95 @@
+START OF PROGRAM
+    # Company information
+    - Ask for ordering company name
+    - Ask for company details (address, phone number, email)
+    - Ask for name of person making the order
+    - Ask for supplier company name
+
+    # Order identification
+        - Get current date
+        - Format the date
+        - Replace spaces in supplier name with underscores
+        - Generate order number using supplier name and date
+    # Order details
+    - Create an empty list called 'order'
+
+    REPEAT
+    - Ask for item number
+    - Ask for item name
+    - Ask for number of boxes
+    - Save item data to 'order'
+    REPEAT
+        - Ask if the user wants to add another item (yes/no)
+            IF answer is invalid THEN
+            - Display error message
+            END IF
+    UNTIL answer is yes OR no
+
+    UNTIL answer is NO
+
+    # Calculate total number of boxes
+        - Set total boxes to 0
+    FOR EACH item in order
+           - Add number of boxes to total boxes
+        END FOR
+
+    # Display order information
+    - Convert order list into a DataFrame
+    - Display item table
+    - Display total number of boxes
+
+    # Create Excel workbook
+        - Create a new workbook
+        - Create a worksheet
+        - Rename worksheet to 'order'
+
+
+     # Add order information
+        - Write order title
+        - Write order number and date
+        - Write company information
+        - Write supplier information
+        - Write name of person placing the order
+
+        # Create item table
+        - Write column headings
+
+     FOR EACH item in order
+            - Write item number
+            - Write item name
+            - Write number of boxes
+            - Move to next row
+    END FOR
+        - Write total number of boxes
+
+    # Format Excel workbook
+      - Merge title cells
+      - Format title font
+      - Set title background colour
+      - Centre title
+      - Format column headings
+      - Apply table borders
+      - Align table contents
+      - Make company labels bold
+      - Make total boxes bold
+      - Adjust column widths
+      - Adjust title row height
+
+    # Prevent duplicate filenames
+    - Create filename using order number
+    - Set counter to 1
+
+    WHILE filename already exists
+        - Add counter to filename
+        - Increase counter by 1
+    END WHILE
+
+    # Save workbook
+    TRY
+        - Save workbook as Excel file
+        - Display success message
+    EXCEPT PermissionError
+        - Display error message
+    END TRY
+
+END OF PROGRAM
